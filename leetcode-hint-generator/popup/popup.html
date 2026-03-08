@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LeetCode Hint</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- API KEY PAGE -->
+    <div id="api-page" class="page">
+      <h1>Enter API Key</h1>
+      <p class="subtitle">
+        Your key is stored locally and never shared.
+      </p>
+
+      <input
+        type="password"
+        id="apiKeyInput"
+        placeholder="sk-xxxxxxxx"
+      />
+
+      <button id="saveKeyBtn">Save & Continue</button>
+    </div>
+
+    <!-- HINT PAGE -->
+    <div id="hint-page" class="page hidden">
+      <h1>LeetCode Hint Generator</h1>
+      <p class="subtitle">Get a guided hint, not the solution.</p>
+
+      <!-- Analyzer Toggle Row -->
+      <div class="toggle-row">
+        <div class="toggle-label">
+          <span class="toggle-title">Smart Hints</span>
+          <span class="toggle-desc">Adapts to your level</span>
+        </div>
+
+        <label class="toggle-switch">
+          <input type="checkbox" id="analyzerToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Level Badge (shown only when analyzer is ON) -->
+      <div id="levelBadge" class="level-badge hidden"></div>
+
+      <button id="hintBtn">Get Hint</button>
+
+      <div id="output">Detecting problem...</div>
+
+      <button id="changeKeyBtn" class="secondary">Change API Key</button>
+    </div>
+
+  </div>
+
+  <!-- Load analyzer module before popup logic -->
+  <script src="../analyzer/analyzer.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
